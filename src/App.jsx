@@ -1,44 +1,33 @@
 import './App.css'
-
 import * as TfLService from './services/TfLService'; 
 import { useState, useEffect } from 'react'; 
+import TubeLines from './components/TubeLines'; 
 
 const App = () => {
   const [status, setStatus] = useState([]); 
 
   const fetchData = async () => {
     const data = await TfLService.show();
-    // const newStatus = {
-    //   status: data.
-    // }
-    
+    const sortedData = data.sort((a, b) => a.name.localeCompare(b.name)); 
+    setStatus(sortedData); 
+
     console.log('Data', data);  
   }; 
 
   useEffect(() => {
-  // define a fetch function for our default data
-  const fetchDefaultData = async () => {
-    const data = await TfLService.show(); 
-    const newTubeStatus = {
-      
-    }, 
-    setStatus(newTubeStatus); 
-    console.log('what is the data', data); 
-  }, []); 
-
-
-  useEffect(() => {
-  fetchData();
-  const timer = setInterval(() => {
-    fetchData();
-  }, 300000); 
-  return () => clearInterval(timer);
-}, []); 
-
+    fetchData(); 
+    const timer = setInterval(fetchData, 300000); 
+    return () => clearInterval(timer); 
+  }, []);   
+ 
   return (
     <section> 
       <h1>Current TFL line statuses:</h1>
-      <button onClick={fetchData}>Fetch Tube Data</button>
+      <div className="line-list">
+        {status.map((line)=> (
+          <TubeLines key={line.id} line={line} />
+        ))}
+      </div>
     </section> 
   ); 
 }; 

@@ -1,21 +1,27 @@
-
+import { useState } from 'react'; 
 
 
 const TubeLines = (props) => {
-    const [status, setStatus] = useState(''); 
+    const [isVisible, setIsVisible] = useState(false); 
 
-    console.log('tube lines props', props);
-    const handleSubmit=(event) => {
+    const toggleStatus = (event) => {
         event.preventDefault(); 
-
+        setIsVisible(!isVisible); 
     }
+
     return (
-        <section onSubmit={handleSubmit}>
-            <button type="submit" className="dropdown-btn" id="dropdown-btn">Placeholder</button> 
-            <p className="hidden">Status: {props.}</p>
-    
+        <section>
+            <button onClick={toggleStatus} className="dropdown-btn"> 
+                {props.line.name}   
+            </button>
+        
+        {isVisible && (
+            <p className="status-info">
+                Status: {props.line.lineStatuses[0].statusSeverityDescription}
+            </p>
+        )}
         </section>
     )
 }
 
-export default WeatherDetails; 
+export default TubeLines; 
